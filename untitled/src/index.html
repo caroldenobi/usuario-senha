@@ -10,15 +10,22 @@
 </head>
 <body>
      <div class="container">
-         <h2> Login </h2>
+         <h2> Faça seu login abaixo: </h2>
          <form action="/login" method="get">
+             <br>
              <Label for="usuario"> Usuário: </Label>
              <input type="text" id="usuario" name="usuario">
-
+             <br>
              <Label for="senha"> Senha: </Label>
              <input type="password" id="senha" name="senha">
-
-             <button type="submit"> ENTRAR</button>
+             <br>
+             <Label for="perfil"> Perfil: </Label>
+            <select id="perfil" name="perfil">
+                <option value="Usuario">Usuário</option>
+                <option value="Adm">Administração</option>
+            </select>
+             <br>
+             <button type="submit" id="enviar"> ENTRAR</button>
 
          </form>
      </div>

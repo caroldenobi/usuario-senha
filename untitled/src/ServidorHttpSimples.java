@@ -18,23 +18,41 @@ public class ServidorHttpSimples {
             enviarArquivo(troca, "estilo.css", "text/css");
         });
 
+        servidor.createContext("/comum", troca -> {
+            enviarArquivo(troca, "comum.html", "text/html");
+        });
+
+        servidor.createContext("/adm", troca -> {
+            enviarArquivo(troca, "adm.html", "text/html");
+        });
+
+        servidor.createContext("/perfil", troca -> {
+            enviarArquivo(troca, "perfil.html", "text/html");
+        });
+
         servidor.createContext("/login", troca -> {
             String query = troca.getRequestURI().getQuery() ;//usuario=Ana&senha=123
             String partes[]=query.split("&");
             String usuario= partes[0].replaceAll("usuario=", "") ;
             String senha= partes[1].replaceAll("senha=", "");
+            String perfil= partes[2].replaceAll("perfil=", "");
             System.out.println(usuario);
             System.out.println(senha);
+            System.out.println(query);
 
-            if(usuario.equals("admin") && senha.equals("123")){
+            if(usuario.equals("carol") && senha.equals("123") && perfil.equals("Adm")){
                 System.out.println("Acesso autorizado");
-                troca.getResponseHeaders().set("location", "/sucesso");
+                troca.getResponseHeaders().set("location", "/adm");
                 troca.sendResponseHeaders(302, -1);
             }
+
+            else if (usuario.equals("carol") && senha.equals("123") && perfil.equals("Usuario")){
+                System.out.println("Acesso autorizado");
+                troca.getResponseHeaders().set("location", "/comum");
+                troca.sendResponseHeaders(302, -1);}
             else{
                 System.out.println("Acesso negado");
-            }
-        });
+            } });
 
 
 
