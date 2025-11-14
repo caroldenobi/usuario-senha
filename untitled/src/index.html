@@ -5,29 +5,27 @@
     <meta name="viewport"
           content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>LOGIN</title>
+    <title>Login</title>
     <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-     <div class="container">
-         <h2> Faça seu login abaixo: </h2>
-         <form action="/login" method="get">
-             <br>
-             <Label for="usuario"> Usuário: </Label>
-             <input type="text" id="usuario" name="usuario">
-             <br>
-             <Label for="senha"> Senha: </Label>
-             <input type="password" id="senha" name="senha">
-             <br>
-             <Label for="perfil"> Perfil: </Label>
-            <select id="perfil" name="perfil">
-                <option value="Usuario">Usuário</option>
-                <option value="Adm">Administração</option>
-            </select>
-             <br>
-             <button type="submit" id="enviar"> ENTRAR</button>
+    <header class="top-bar">
+        <img src="./Captura de tela 2025-11-14 141530.png" alt="Logo M.I.N.A" class="logo">
+    </header>
+   
+    <div class="login-container">
+        <h1>Bem-vindo(a) de Volta!</h1>
+         <form>
+            <input type="text" placeholder="Usuário" required />
+            <input type="password" placeholder="Senha" required />
+            <button type="submit"><a href="./segundatela.html">Entrar</a></button>
+        </form>
+       
+    <div class="links">
+        <p>Novo na <a href="#">M.I.N.A?</a> <a href="./cadastro.html">Cadastre-se</a></p>
+    </div>
+    </div>
 
-         </form>
-     </div>
+
 </body>
 </html>
