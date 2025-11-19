@@ -1,0 +1,89 @@
+body{
+    margin: 0;
+    font-family: "Poppins", Arial, sans-serif;
+    background-color: #d9b3ff;      
+    color: #3a2d4f;
+}
+.top-bar{
+    width: 100%;
+    background: #ffffff;
+    padding: 10px 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.logo{
+    height: 45px;
+}
+.box{
+    width: 90%;
+    max-width: 380px;
+    background: white;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: transform 0.2s;
+    border: 1px solid #7a3fc4;
+    border-radius: 10px;
+}
+.box:hover{
+    transform: scale(1.02);
+}
+.icone-mat{
+    width: 50px;
+    height: 50px;
+    border: 3px solid #7a3fc4;
+    border-radius: 10px;
+}
+.box h2{
+    margin: 0;
+    font-size: 18px;
+    color: #4a2f70;
+}
+.box h2 a{
+    color: #4a2f70;
+    text-decoration: none;
+    font-weight: bold;
+    margin-right: 5px;
+}
+.box p{
+    margin: 5px 0 0 0;
+    font-size: 14px;
+    color: #6d5b84;
+}
+.container-port{
+    background-color: #d9b3ff;
+    display: flex;
+    justify-items: flex-start;
+    align-items: center;
+    margin-top: 60px;
+}
+.container-port h2{
+    display: flex;
+    text-align: center;
+}
+.container-port p{
+    text-align: center;
+    display: flex;
+}
+.body-port{
+     margin: 0;
+    padding: 0;
+    background: #d9b3ff; 
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+}
+.btn-port{
+    width: 120px;
+    padding: 12px;
+    background: #3b82c4;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+

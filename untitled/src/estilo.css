@@ -1,3 +1,303 @@
+/* Variáveis de Cores - (Permanecem as mesmas) */
+:root {
+    /* Cor de fundo principal ajustada para o roxo mais claro da imagem */
+    --purple-light: #f3f0f7;
+    /* Cor que parece ser o contorno da tela e a cor principal */
+    --purple-border: #9932cc; 
+    --purple-main: #8a2be2; 
+    --text-dark: #333;
+    --text-light: #666;
+    --card-bg: #fff;
+    --card-border: #ddd;
+    /* Cor de fundo dos ícones dos cards ajustada para ser mais clara/próxima do roxo suave */
+    --icon-bg: #d0c8e2; 
+    --nav-active-bg: rgba(138, 43, 226, 0.1);
+}
+
+/* Reset Básico - (Permanecem os mesmos) */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    /* O fundo do body agora é o roxo claro */
+    background-color: var(--purple-light);
+    color: var(--text-dark);
+    padding: 10px; /* Adiciona um pequeno padding para mostrar o fundo roxo */
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 20px); /* Ajusta altura para caber o padding do body */
+    /* Adiciona a borda roxa que contorna a tela inteira */
+    border: 3px solid var(--purple-border);
+    background-color: var(--card-bg); /* O conteúdo principal fica branco/claro */
+    border-radius: 8px; /* Borda levemente arredondada para a tela */
+    overflow: hidden; /* Garante que nada saia da borda */
+}
+
+/* --- HEADER / CABEÇALHO --- (Permanecem os mesmos) */
+.header {
+    background-color: var(--card-bg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--card-border);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    color: var(--text-light);
+}
+
+.logo i {
+    font-size: 16px;
+    margin-right: 5px;
+}
+
+.main-title {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.m, .i, .n, .a {
+    color: var(--purple-main);
+    font-weight: 900;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.username {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.logout {
+    color: var(--purple-main);
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.logout i {
+    margin-left: 3px;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #ccc; /* Placeholder para a imagem */
+}
+
+/* --- NAVIGATION / NAVEGAÇÃO PRINCIPAL --- (Permanecem os mesmos) */
+.main-nav {
+    background-color: var(--card-bg);
+    /* Remove a borda inferior para maior fidelidade, pois ela se confunde com o fundo */
+    border-bottom: none; 
+    padding: 0 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); /* Sombra suave abaixo da navegação */
+}
+
+.nav-list {
+    display: flex;
+    list-style: none;
+}
+
+.nav-item {
+    padding: 15px 20px;
+    position: relative;
+}
+
+.nav-item a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+.nav-item.active {
+    background-color: var(--nav-active-bg);
+}
+
+.nav-item.active a {
+    color: var(--purple-main);
+    font-weight: bold;
+}
+
+.nav-item.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--purple-main);
+}
+
+/* --- CONTENT / CONTEÚDO PRINCIPAL --- (Permanecem os mesmos) */
+.content-area {
+    /* Cor de fundo roxa muito clara, como no print */
+    background-color: var(--purple-light); 
+    padding: 20px;
+    flex-grow: 1;
+    position: relative;
+}
+
+.section-title-header {
+    /* Posição ajustada para ser mais precisa com o "Tarefas corrigidas" */
+    position: absolute;
+    top: 5px; /* Mais próximo do topo da área de conteúdo */
+    /* Posiciona alinhado com o início dos cards da segunda coluna */
+    left: calc(35% + 40px); /* Ajustado para 35% por causa da nova proporção de coluna */
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--text-dark);
+    padding-top: 15px;
+    z-index: 2; /* Garante que fique acima de qualquer elemento de fundo */
+}
+
+.columns-wrapper {
+    display: grid;
+    /* Colunas ajustadas para serem um pouco mais proporcionais à imagem */
+    grid-template-columns: 35% 35% 30%; 
+    gap: 20px;
+    
+    /* === BORDA ROXA EXTERNA DA ÁREA DE CARDS === */
+    padding: 30px 20px 20px 20px; /* Adiciona padding interno */
+    border: 1px solid var(--purple-main); /* Borda roxa fina */
+    border-radius: 12px; /* Borda arredondada */
+    margin: 20px 0; /* Espaço para afastar das bordas do content-area */
+    background-color: var(--purple-light); /* Fundo roxo claro */
+    /* ============================================== */
+}
+
+/* Fazendo com que as colunas ocupem a altura mínima */
+.column {
+    min-height: 400px; 
+}
+
+/* --- CARD GROUPS --- (Estilo geral para todos os card-groups) */
+.card-group {
+    /* Cor de fundo dos cards ajustada para ser o branco que parece ter um toque roxo claro */
+    background-color: #ffffff; 
+    /* Adicionando um sutil roxo à borda para dar o toque da imagem */
+    border: 1px solid rgba(138, 43, 226, 0.1); 
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+    /* Sombra mais suave e ligeiramente roxa */
+    box-shadow: 0 4px 6px rgba(138, 43, 226, 0.1), 0 1px 3px rgba(0, 0, 0, 0.05);
+    position: relative;
+    /* Fazendo com que os cards flutuem ligeiramente */
+    transform: translateY(0); 
+    transition: transform 0.2s;
+}
+
+/* === NOVO ESTILO PARA DEIXAR O "QUADRO BRANCO" MAIS DESTACADO (COLUNA 2) === */
+.column-2 .card-group {
+    /* Garante que o fundo seja branco puro, se for o caso */
+    background-color: #ffffff;
+    /* Aumenta a opacidade e espessura da borda para destacá-lo */
+    border: 1px solid var(--purple-main); /* Borda roxa sólida */
+    box-shadow: 0 6px 10px rgba(138, 43, 226, 0.2); /* Sombra mais forte */
+}
+/* ========================================================================= */
+
+
+/* Ajuste no posicionamento do 'F' para parecer mais com o da imagem */
+.card-group-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--text-dark);
+    /* Adiciona a cor de fundo arredondada atrás do título */
+    position: relative;
+    padding-left: 10px; 
+    display: inline-block;
+}
+
+.card-group-title::before {
+    content: 'F'; 
+    position: absolute;
+    top: -20px; 
+    left: -20px; 
+    font-size: 50px; /* Um pouco maior */
+    font-weight: bold;
+    color: rgba(138, 43, 226, 0.15); /* Um pouco mais visível */
+    z-index: 0;
+}
+
+/* Ajuste no "Frame 7" para parecer mais com a linha de texto */
+.column-2 .card-group-title::before {
+    content: 'Frame 7'; 
+    position: absolute;
+    top: -40px; 
+    left: -15px; 
+    font-size: 14px;
+    color: var(--text-light);
+    font-weight: normal;
+    background: none;
+    padding: 0;
+}
+
+/* Cards individuais - (Permanecem os mesmos) */
+.card {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    /* Usando a borda mais clara para a separação interna */
+    border-bottom: 1px solid var(--purple-light); 
+}
+
+.card:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+/* Ícone do Card - Ajuste a cor de fundo para ser mais suave */
+.card-icon {
+    background-color: #e6e0f2; /* Cor mais clara e suave, próxima da imagem */
+    color: var(--purple-main);
+    width: 35px;
+    height: 35px;
+    border-radius: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 10px;
+    font-size: 16px;
+}
+
+.card-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.card-title {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.card-subtitle {
+    font-size: 12px;
+    color: var(--text-light);
+}
 body{
     background-color: #d9b3ff;
     font-family: 'Arial', sans-serif;
@@ -68,4 +368,3 @@ body{
   padding-left: 40px;
   z-index: 10;
 }
-
